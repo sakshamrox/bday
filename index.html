@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Sister</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      height: 100vh;
+      background: linear-gradient(-45deg, #ff0080, #7928ca, #2afadf, #ffb703);
+      background-size: 400% 400%;
+      animation: bgAnimation 12s ease infinite;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 950px;
+      padding: 50px;
+      border-radius: 35px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 15px 60px rgba(0,0,0,0.4);
+      text-align: center;
+      animation: fadeUp 1.8s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.18);
+      margin-bottom: 25px;
+      font-size: 15px;
+      letter-spacing: 3px;
+      font-weight: 600;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    h1 {
+      font-size: 90px;
+      line-height: 1;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #fff, #ffd166, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 20px rgba(255,255,255,0.4);
+      }
+      to {
+        text-shadow: 0 0 40px rgba(255,255,255,0.9);
+      }
+    }
+
+    .name {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #fff7c2;
+      letter-spacing: 2px;
+    }
+
+    .message {
+      font-size: 22px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.92);
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* Cake */
+    .cake {
+      margin: 50px auto;
+      position: relative;
+      width: 320px;
+      height: 260px;
+    }
+
+    .layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .layer1 {
+      width: 320px;
+      height: 90px;
+      background: linear-gradient(to right, #ff4da6, #ff85c2);
+      bottom: 0;
+    }
+
+    .layer2 {
+      width: 240px;
+      height: 75px;
+      background: linear-gradient(to right, #ffffff, #ffd6e7);
+      bottom: 80px;
+    }
+
+    .layer3 {
+      width: 170px;
+      height: 65px;
+      background: linear-gradient(to right, #ffe066, #ffb703);
+      bottom: 145px;
+    }
+
+    .candles {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+    }
+
+    .candle {
+      width: 14px;
+      height: 45px;
+      background: white;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .flame {
+      filter: blur(0.3px);
+      position: absolute;
+      width: 16px;
+      height: 24px;
+      background: gold;
+      border-radius: 50%;
+      top: -22px;
+      left: -1px;
+      box-shadow: 0 0 20px gold;
+      animation: flame 0.6s infinite alternate;
+    }
+
+    @keyframes flame {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.2);
+      }
+    }
+
+    .wish-btn {
+      margin-top: 20px;
+      padding: 18px 45px;
+      border: none;
+      border-radius: 60px;
+      background: white;
+      color: #7928ca;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    }
+
+    .wish-btn:hover {
+      transform: scale(1.1);
+      background: #ffd166;
+      color: #111;
+    }
+
+    .footer {
+      margin-top: 35px;
+      font-size: 18px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 1px;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 85px;
+      height: 110px;
+      border-radius: 50%;
+      animation: float 7s infinite ease-in-out;
+      opacity: 0.85;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 100px;
+      background: white;
+      left: 50%;
+      top: 110px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-50px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-100px) rotate(0deg);
+      }
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    @keyframes floatGif{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-20px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    @media(max-width:768px){
+      h1 {
+        font-size: 55px;
+      }
+
+      .name {
+        font-size: 34px;
+      }
+
+      .message {
+        font-size: 18px;
+      }
+
+      .container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- Balloons -->
+<div class="balloon" style="left:2%; top:8%; background:#ff4d6d;"></div>
+<div class="balloon" style="left:8%; top:30%; background:#ffd166; animation-duration:9s;"></div>
+<div class="balloon" style="left:14%; top:65%; background:#4cc9f0; animation-duration:7s;"></div>
+<div class="balloon" style="left:22%; top:18%; background:#ff85c2; animation-duration:8s;"></div>
+<div class="balloon" style="left:30%; top:75%; background:#c77dff; animation-duration:10s;"></div>
+
+<div class="balloon" style="right:2%; top:10%; background:#ff006e;"></div>
+<div class="balloon" style="right:8%; top:35%; background:#ffd60a; animation-duration:8s;"></div>
+<div class="balloon" style="right:15%; top:70%; background:#00d4ff; animation-duration:6s;"></div>
+<div class="balloon" style="right:22%; top:20%; background:#f15bb5; animation-duration:9s;"></div>
+<div class="balloon" style="right:30%; top:78%; background:#9b5de5; animation-duration:11s;"></div>
+
+<div class="balloon" style="left:45%; top:5%; background:#ffbe0b; animation-duration:7s;"></div>
+<div class="balloon" style="left:50%; top:80%; background:#fb5607; animation-duration:10s;"></div>
+<div class="balloon" style="right:45%; top:12%; background:#3a86ff; animation-duration:8s;"></div>
+<div class="balloon" style="right:48%; top:82%; background:#8338ec; animation-duration:9s;"></div>
+
+<div class="container">
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=happy-birthday-254480.mp3" type="audio/mpeg">
+</audio>
+
+  
+
+  <h1>Happy Birthday 🎉</h1>
+
+  <div style="font-size:28px; font-weight:600; margin-bottom:18px; color:#ffffff; letter-spacing:1px; text-shadow:0 0 15px rgba(255,255,255,0.5);">
+    Wishing You Endless Happiness, Love & Beautiful Memories ✨
+  </div>
+
+  <!-- Billie Eilish Flying Kiss GIF -->
+
+<div style="
+margin-bottom:25px;
+display:flex;
+justify-content:center;
+animation:floatGif 5s ease-in-out infinite;
+">
+  <img 
+    src="https://i.pinimg.com/originals/32/7a/a9/327aa966c62b0c1f34600fd915518447.gif"
+    alt="Billie Eilish Flying Kiss"
+    style="
+      width:260px;
+      border-radius:30px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.45);
+      border:2px solid rgba(255,255,255,0.3);
+    "
+  />
+</div>
+
+<div class="name">Dear Sister ❤️</div>
+
+  <div class="message">
+    Today is all about celebrating the incredible person you are.
+    Your kindness, strength, smile, and love make every moment brighter.
+    <br><br>
+    May this birthday bring endless happiness, beautiful memories, success,
+    laughter, and all the dreams your heart wishes for.
+    <br><br>
+    Thank you for being not just an amazing sister,
+    but also a true inspiration and forever best friend ❤️
+    <br><br>
+
+    🎁 And this birthday, I have a special surprise for you.
+    <br><br>
+
+    I’m gifting you your own Personal Private Cloud Hosting Platform ☁️✨
+    where you can:
+    <br><br>
+
+    📸 Upload your photos and videos
+    <br>
+    🖼️ View your personal gallery beautifully
+    <br>
+    🗑️ Delete files anytime
+    <br>
+    🔗 Share memories with ease
+    <br>
+    🔒 Keep everything private and secure
+    <br><br>
+
+    A special digital space made only for you 💖
+  </div>
+
+  <!-- Cake -->
+  <div class="cake">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+
+    <div class="layer layer3"></div>
+    <div class="layer layer2"></div>
+    <div class="layer layer1"></div>
+  </div>
+
+  
+
+  <div class="footer">
+    Made with ❤️ especially for the world's best sister.
+  </div>
+</div>
+
+<script>
+  function birthdayWish() {
+    alert('🎉 Happy Birthday Sister! May your life always shine with happiness, love, success, and beautiful moments. 🎂❤️');
+  }
+
+  for(let i=0;i<220;i++) {
+    let confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random()*100 + 'vw';
+    confetti.style.animationDuration = (3 + Math.random()*5) + 's';
+    confetti.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(confetti);
+  }
+</script>
+
+</body>
+</html>
